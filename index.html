@@ -45,8 +45,6 @@
                 <li><a href="#inicio" aria-label="Ir a la sección de inicio">Inicio</a></li>
                 <li><a href="#nosotros" aria-label="Conocer nuestra historia">Nosotros</a></li>
                 <li><a href="#catalogo" aria-label="Ver nuestro catálogo de productos">Catálogo</a></li>
-                <li><a href="#pedido" aria-label="Hacer un pedido">Hacer Pedido</a></li>
-                <li><a href="#contacto" aria-label="Información de contacto">Contacto</a></li>
             </ul>
             <a href="#pedido" class="cta-button" aria-label="Ir al formulario de pedido">Pedir Ahora</a>
         </nav>
@@ -60,7 +58,7 @@
                     <p>Repostería artesanal con el sabor de hogar. Cada torta cuenta una historia de amor y calidad.</p>
                     <div class="hero-actions">
                         <a href="#catalogo" class="cta-button" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;" aria-label="Explorar el catálogo de tortas">Explorar Catálogo</a>
-                        <a href="#pedido" class="cta-button-alt" aria-label="Solicitar presupuesto especial">Presupuesto Especial</a>
+                        <a href="#pedido" class="cta-button-alt" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;" aria-label="Solicitar presupuesto especial">Presupuesto Especial</a>
                     </div>
                 </div>
             </div>
@@ -114,46 +112,103 @@ Nuestro objetivo es entregar más que una torta: una experiencia llena de sabor,
                 
                 <div class="form-container fade-in-up">
                     <form id="orderForm" action="#" method="post" aria-label="Formulario de pedido">
+                        <!-- Fila 1: Datos personales -->
                         <div class="form-group-row">
                             <div class="form-group">
-                                <label for="nombre"><i class="fas fa-user" aria-hidden="true"></i> Nombre</label>
-                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required aria-required="true">
+                                <label for="nombre"><i class="fas fa-user" aria-hidden="true"></i> Nombre Completo *</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan García" required aria-required="true">
                             </div>
                             <div class="form-group">
-                                <label for="telefono"><i class="fas fa-phone" aria-hidden="true"></i> WhatsApp</label>
-                                <input type="tel" id="telefono" name="telefono" placeholder="Ej: +56 9 11..." required aria-required="true">
+                                <label for="email"><i class="fas fa-envelope" aria-hidden="true"></i> Correo Electrónico *</label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com" required aria-required="true">
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="producto"><i class="fas fa-shopping-basket" aria-hidden="true"></i> Tipo de Producto</label>
-                            <select id="producto" name="producto" required aria-required="true">
-                                <option value="" disabled selected>Selecciona una opción</option>
-                                <option value="Torta de Catálogo">Torta de Catálogo</option>
-                                <option value="Torta Personalizada">Torta Personalizada (Diseño)</option>
-                                <option value="Caja de Alfajores">Caja de Alfajores</option>
-                                <option value="Mesa Dulce">Mesa Dulce Completa</option>
-                            </select>
-                        </div>
-
+                        <!-- Fila 2: Contacto -->
                         <div class="form-group-row">
                             <div class="form-group">
-                                <label for="porciones"><i class="fas fa-users" aria-hidden="true"></i> Porciones / Cantidad</label>
-                                <input type="number" id="porciones" name="porciones" placeholder="¿Para cuántos?" min="1">
+                                <label for="telefono"><i class="fas fa-phone" aria-hidden="true"></i> WhatsApp *</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678" required aria-required="true">
                             </div>
                             <div class="form-group">
-                                <label for="fecha"><i class="fas fa-calendar-check" aria-hidden="true"></i> Fecha de Entrega</label>
+                                <label for="ciudad"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Ciudad/Localidad</label>
+                                <input type="text" id="ciudad" name="ciudad" placeholder="Tu ciudad" required aria-required="true">
+                            </div>
+                        </div>
+
+                        <!-- Fila 3: Tipo de evento y producto -->
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="evento"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Tipo de Evento *</label>
+                                <select id="evento" name="evento" required aria-required="true">
+                                    <option value="" disabled selected>Selecciona el evento</option>
+                                    <option value="Cumpleaños">Cumpleaños</option>
+                                    <option value="Matrimonio">Matrimonio</option>
+                                    <option value="Aniversario">Aniversario</option>
+                                    <option value="Graduación">Graduación</option>
+                                    <option value="Evento Corporativo">Evento Corporativo</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="producto"><i class="fas fa-shopping-basket" aria-hidden="true"></i> Tipo de Producto *</label>
+                                <select id="producto" name="producto" required aria-required="true">
+                                    <option value="" disabled selected>Selecciona producto</option>
+                                    <option value="Torta de Catálogo">Torta de Catálogo</option>
+                                    <option value="Torta Personalizada">Torta Personalizada (Diseño)</option>
+                                    <option value="Caja de Alfajores">Caja de Alfajores</option>
+                                    <option value="Mesa Dulce">Mesa Dulce Completa</option>
+                                    <option value="Cupcakes">Cupcakes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Fila 4: Cantidad y fecha -->
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="porciones"><i class="fas fa-users" aria-hidden="true"></i> Porciones / Cantidad *</label>
+                                <input type="number" id="porciones" name="porciones" placeholder="Ej: 20" min="1" required aria-required="true">
+                            </div>
+                            <div class="form-group">
+                                <label for="fecha"><i class="fas fa-calendar-check" aria-hidden="true"></i> Fecha de Entrega Deseada *</label>
                                 <input type="date" id="fecha" name="fecha" required aria-required="true">
                             </div>
                         </div>
 
+                        <!-- Fila 5: Preferencias -->
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="sabor"><i class="fas fa-cake-candles" aria-hidden="true"></i> Sabor Preferido *</label>
+                                <select id="sabor" name="sabor" required aria-required="true">
+                                    <option value="" disabled selected>Selecciona sabor</option>
+                                    <option value="Chocolate">Chocolate</option>
+                                    <option value="Vainilla">Vainilla</option>
+                                    <option value="Red Velvet">Red Velvet</option>
+                                    <option value="Carrot Cake">Carrot Cake</option>
+                                    <option value="Frutas">Frutas</option>
+                                    <option value="Mixto">Mixto</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="presupuesto"><i class="fas fa-dollar-sign" aria-hidden="true"></i> Presupuesto Estimado</label>
+                                <input type="text" id="presupuesto" name="presupuesto" placeholder="Rango de precio (opcional)">
+                            </div>
+                        </div>
+
+                        <!-- Notas especiales -->
                         <div class="form-group">
-                            <label for="detalles"><i class="fas fa-magic" aria-hidden="true"></i> Detalles Adicionales</label>
-                            <textarea id="detalles" name="detalles" rows="4" placeholder="Sabor, colores, frases de dedicatoria, etc."></textarea>
+                            <label for="detalles"><i class="fas fa-sticky-note" aria-hidden="true"></i> Detalles Especiales</label>
+                            <textarea id="detalles" name="detalles" rows="4" placeholder="Decoración, colores, frases, alergias, restricciones dietéticas, etc."></textarea>
+                        </div>
+
+                        <!-- Términos -->
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="terminos" name="terminos" required aria-required="true">
+                            <label for="terminos">Acepto los términos y condiciones *</label>
                         </div>
 
                         <button type="submit" class="btn-primary-form" aria-label="Enviar pedido por WhatsApp">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar Pedido a WhatsApp
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar Solicitud a WhatsApp
                         </button>
                     </form>
                 </div>
@@ -183,11 +238,11 @@ Nuestro objetivo es entregar más que una torta: una experiencia llena de sabor,
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <img src="img/logo.jpeg" alt="Logo Footer" class="footer-logo" loading="lazy">
+                    <img src="img/logo.jpeg" alt="Logo Footer - Tortas Kelita" class="footer-logo" loading="lazy">
                     <p>Endulzando tus momentos especiales con la receta de la familia.</p>
                 </div>
                 <div class="footer-section">
-                    <h3>Redes Sociales</h3>
+                    <h3><i class="fas fa-link" aria-hidden="true"></i> Redes Sociales</h3>
                     <div class="social-links">
                         <a href="https://instagram.com/tortaskelita" target="_blank" rel="noopener" aria-label="Síguenos en Instagram">
                             <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
@@ -198,14 +253,18 @@ Nuestro objetivo es entregar más que una torta: una experiencia llena de sabor,
                     </div>
                 </div>
                 <div class="footer-section">
-                    <h3>Horarios</h3>
+                    <h3><i class="fas fa-clock" aria-hidden="true"></i> Horarios</h3>
                     <p>Lunes a Viernes</p>
                     <p>09:00 AM - 07:00 PM</p>
+                </div>
+                <div class="footer-section map-section">
+                    <h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Ubicación</h3>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d497.1336732029104!2d-71.38624158194376!3d-33.048478622361166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2scl!4v1778112400299!5m2!1ses-419!2scl" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Tortas Kelita. "La tradición de la abuela". Todos los derechos reservados.</p>
-                    <p>&copy; 2026 Alejandro Echeverría. & brallan reyes Todos los derechos reservados.</p>
+                <p>&copy; 2026 Alejandro Echeverría & brallan reyes. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
